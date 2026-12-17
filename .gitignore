@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.qa/
+*.log
+.env*
+
+/archive/
+/assets/
+/audio/portfolio/*.mp3

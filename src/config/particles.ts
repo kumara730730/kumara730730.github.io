@@ -1,0 +1,15 @@
+export const dust = {
+  desktop: 4000,
+  mobile: 1500,
+  min: 540,
+  dpr: 1.5,
+  size: [1.5, 4],
+  start: '#ff6b1a',
+  end: '#ffb070',
+  radius: 180,
+  speed: 380,
+  width: 64,
+  power: 32,
+  count: 8,
+  fpsFloor: 34,
+}
