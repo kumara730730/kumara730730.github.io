@@ -2,8 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Star, GitFork, Copy, X, ZoomIn, ZoomOut, ArrowUp } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Draggable } from 'gsap/Draggable'
-import { InertiaPlugin } from 'gsap/InertiaPlugin'
 import { SplitText } from 'gsap/SplitText'
 import { profile } from '../data/profile'
 import { skills } from '../data/skills'
@@ -18,7 +16,6 @@ import { Ticker } from './Opening'
 import { Signature, Socials, Resume, navigate, useTrap } from './Navigation'
 import { Deck } from './Music'
 import s from '../styles/site.module.css'
-gsap.registerPlugin(Draggable, InertiaPlugin)
 
 // @section SKILLS
 export function Skills() {
@@ -282,29 +279,29 @@ export function Certificates() {
   }
   useLayoutEffect(() => {
     const el = track.current!
-    const ctx = gsap.context(() => {
-      if (reduce()) return
-      const step = () =>
-        el.firstElementChild!.getBoundingClientRect().width + parseFloat(getComputedStyle(el).gap)
-      const snap = (x: number) => Math.max(0, Math.min(certificates.length - 1, Math.round(-x / step())))
-      if (certificates.length > 1)
-        Draggable.create(el, {
-          type: 'x',
-          inertia: true,
-          edgeResistance: 0.7,
-          bounds: el.parentElement!,
-          snap: (val) => -snap(val) * step(),
-          onThrowComplete() {
-            select(snap(this.x))
-          },
+    if (reduce()) return
+    let disposed = false
+    let detach: (() => void) | undefined
+    if (certificates.length > 1) {
+      // Keep the buttons usable even when the optional drag chunk fails.
+      import('./certificate-drag')
+        .then(({ attachDrag }) => {
+          if (!disposed) detach = attachDrag(el, certificates.length, select)
         })
+        .catch(() => console.warn('Certificate dragging unavailable'))
+    }
+    const ctx = gsap.context(() => {
       gsap.from('[data-timeline]', {
         scaleY: 0,
         transformOrigin: 'top',
         scrollTrigger: { trigger: '[data-timeline]', start: 'top 90%', end: 'bottom 60%', scrub: true },
       })
     })
-    return () => ctx.revert()
+    return () => {
+      disposed = true
+      detach?.()
+      ctx.revert()
+    }
   }, [])
   return (
     <section className={s.section} id="certificates" tabIndex={-1}>
