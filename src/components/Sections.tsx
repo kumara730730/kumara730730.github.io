@@ -85,6 +85,7 @@ const colors: Record<string, string> = {
   GDScript: '#5595ce',
 }
 export function GitHub() {
+  const [visible, show] = useState(false)
   const [data, update] = useState<Snapshot>(fallback)
   useEffect(() => {
     const key = 'public-profile:' + GITHUB_USERNAME
@@ -99,6 +100,7 @@ export function GitHub() {
         return
       }
     } catch {}
+    if (!visible) return
     getPublicProfile(GITHUB_USERNAME)
       .then((info) => {
         update({ ...info, calendar: fallback.calendar })
@@ -107,7 +109,7 @@ export function GitHub() {
         } catch {}
       })
       .catch(() => {})
-  }, [])
+  }, [visible])
   const languages: Record<string, number> = {}
   for (const r of data.repos) if (r.language) languages[r.language] = (languages[r.language] || 0) + 1
   const langs = Object.entries(languages).sort((a, b) => b[1] - a[1])
@@ -118,7 +120,6 @@ export function GitHub() {
         b.stargazers_count - a.stargazers_count || Number(!!b.description) - Number(!!a.description),
     )
   const heat = useRef<HTMLDivElement>(null)
-  const [visible, show] = useState(false)
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
