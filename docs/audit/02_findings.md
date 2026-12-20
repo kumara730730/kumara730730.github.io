@@ -1,6 +1,6 @@
 # Portfolio · Findings
 
-Locations refer to the baseline revision `797a973`. Within each severity, earlier entries prioritize reach and likely return per hour.
+Locations refer to `797a973`. Within each severity, earlier entries prioritize reach and likely return per hour.
 
 ### [P01] Reduce initial script and animation work
 - Severity: High
@@ -29,7 +29,7 @@ Locations refer to the baseline revision `797a973`. Within each severity, earlie
 ### [P03] Review the asset builder update
 - Severity: High
 - Dimension: Security & privacy
-- Location: package.json:1
+- Location: package.json:39
 - Evidence: npm reports high severity for dev-only sharp and proposes a range-breaking 0.35.6.
 - Impact: Asset processing deserves a controlled upgrade.
 - Fix: Approve the upgrade and compare regenerated assets with the originals.
@@ -54,7 +54,7 @@ Locations refer to the baseline revision `797a973`. Within each severity, earlie
 - Severity: Medium
 - Dimension: Performance
 - Location: src/styles/tokens.css:1
-- Evidence: Bricolage 131552 B approximately. Lighthouse names font loading in a shift cluster. Total mobile CLS 0.202.
+- Evidence: Bricolage about 132 KB. Lighthouse names font loading in a shift cluster. Total mobile CLS 0.202.
 - Impact: The hero can move during the reveal.
 - Fix: Preload the existing Latin display face and check shifts again.
 - Expected gain: One earlier font request. CLS impact UNVERIFIED.
@@ -109,6 +109,18 @@ Locations refer to the baseline revision `797a973`. Within each severity, earlie
 - Effort: M
 - Risk of change: Med
 - Auto-fixable in Stage B: No
+
+### [P14] Split optional drag plugins
+- Severity: Low
+- Dimension: Performance
+- Location: src/components/Sections.tsx:290
+- Evidence: Draggable and InertiaPlugin are imported at lines 5–6. Dragging requires multiple certificates, while src/data/certificates.ts:2 contains one.
+- Impact: Visitors parse plugins that cannot run on the current collection.
+- Fix: Dynamically load the registration and setup only for multiple certificates.
+- Expected gain: About 16 KB gzip from the main chunk.
+- Effort: S
+- Risk of change: Low
+- Auto-fixable in Stage B: Yes
 
 ### [P10] Check the clipboard recovery path
 - Severity: Low

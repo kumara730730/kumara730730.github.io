@@ -1,4 +1,4 @@
-# Portfolio · A11y report
+# Portfolio · Accessibility report
 
 WCAG 2.2 AA review. A Lighthouse score of 100 on entry does not cover interactions. Best-practice flags require human judgement.
 
@@ -21,3 +21,7 @@ WCAG 2.2 AA review. A Lighthouse score of 100 on entry does not cover interactio
 | /#work/watch-ai | UNVERIFIED |
 
 Contrast (1.4.3), non-text contrast (1.4.11), target size (2.5.8), 200% zoom, focus obstruction (2.4.11), device VoiceOver and complete keyboard order remain UNVERIFIED beyond the tested states. Review at 320 CSS pixels with the keyboard and an actual screen reader. Check at least 24 × 24 CSS px or the applicable spacing exception for compact controls. Test failures with live regions and a throttled connection.
+
+## Stage B verification
+
+No axe violations in the three audited desktop states after changes. Project screenshots now declare dimensions. The mobile touch and keyboard smoke passed. Audio and dialogs still need real assistive technology testing.

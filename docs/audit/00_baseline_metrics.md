@@ -10,7 +10,7 @@ Opening, Hero, About, Selected, ProjectIndex, Skills, GitHub, Certificates and C
 
 ## Reproduce
 
-Windows, Git 2.55.0.windows.5, Node 25.9.0, npm 11.12.1, Python 3.13.11, Chrome 159.0.8154.108, Lighthouse 12.8.2, Playwright Core 1.66.0 and axe Playwright 4.14.1. Tracked files were extracted with `git archive --format=zip HEAD -o snapshot.zip` and `python -m zipfile -e snapshot.zip scratch`. Local caches, credentials and ignored media excluded. Run from the repository root. Set NEXT_TELEMETRY_DISABLED=1. Installs use a warm offline cache. Timers include process startup and concurrent local work.
+Windows, Git 2.55.0.windows.5, Node 25.9.0, npm 11.12.1, Python 3.13.11, Chrome 159.0.8154.108, Lighthouse 12.8.2, Playwright Core 1.66.0 and axe Playwright 4.14.1. Tracked files were extracted with `git archive --format=zip HEAD -o snapshot.zip` and `python -m zipfile -e snapshot.zip scratch`. Local caches, credentials and ignored media excluded. Use the revision above in place of HEAD when repeating the baseline from this branch. Run from the repository root. Set NEXT_TELEMETRY_DISABLED=1. Installs use a warm offline cache. Timers include process startup and concurrent local work.
 
 | Command | Exit | Wall seconds |
 |---|---|---|
@@ -18,18 +18,17 @@ Windows, Git 2.55.0.windows.5, Node 25.9.0, npm 11.12.1, Python 3.13.11, Chrome 
 | npm.cmd run check | 0 | 18.73 |
 | npm.cmd run build | 0 | 56.19 |
 
-
 The first sandboxed build failed reading the Vite config after 27.34 s. The isolated retry above passed. Smoke passed desktop controls, audio, blocked GitHub, case navigation, touch, five widths, no-WebGL fallback and axe. Lint absent at baseline.
 
 ```sh
 node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 35082 --strictPort
 node scripts/smoke.mjs http://127.0.0.1:35082/
-node docs/audit/measure.cjs http://127.0.0.1:35082 before1 1
+node docs/audit/measure.cjs http://127.0.0.1:35082 before1
 lighthouse http://127.0.0.1:35082 --quiet --output=json --output-path=mobile.json --chrome-flags="--headless --disable-background-networking" --only-categories=performance,accessibility,best-practices,seo
 lighthouse http://127.0.0.1:35082 --quiet --output=json --output-path=desktop.json --chrome-flags="--headless --disable-background-networking" --only-categories=performance,accessibility,best-practices,seo --preset=desktop
 ```
 
-Run the last four commands while the server is running. The CLI was installed outside the project with `npm.cmd install --ignore-scripts --no-audit --no-fund lighthouse@12.8.2` and invoked via its Node entry point. First sandbox run could not connect to Chrome. The successful local retry is recorded below. Set NODE_PATH to the absolute node_modules folder containing playwright-core and @axe-core/playwright. The probe writes local JSON and screenshots to the temporary directory. Keep those out of Git.
+Run the last four commands while the server is running. The CLI was installed outside the project with `npm.cmd install --prefix tools --ignore-scripts --no-audit --no-fund lighthouse@12.8.2 --prefer-offline` and invoked via its Node entry point. First sandbox run could not connect to Chrome. The successful local retry is recorded below. Set NODE_PATH to the absolute node_modules folder containing playwright-core and @axe-core/playwright. The reference copy of measure.cjs is stored alongside this report. Copy it into the snapshot if benchmarking the original commit. The probe writes local JSON and screenshots to the temporary directory. Keep those out of Git.
 
 - Mobile 412 × 823, DPR 1.75, simulate 1638.4 Kbps, RTT 150 ms, CPU ×4.
 - Desktop 1350 × 940, DPR 1, simulate 10240 Kbps, RTT 40 ms, CPU ×1.
@@ -103,3 +102,9 @@ Bytes are decimal, gzip level 9 per file. The route sampler uses fresh contexts 
 | dist/assets/instrument-serif-latin-400-italic-DKMiL14s.woff2 | 22128 | 22156 |
 | dist/grain.png | 8444 | 8467 |
 | dist/favicon.svg | 225 | 188 |
+
+## Interpretation
+
+All LCP and CLS values in this report are lab readings. The transfer totals include headers as reported by Lighthouse. The route table uses uncompressed response bodies and locally computed gzip estimates. Requests may include repeated URLs. The static inventory sums unique file paths once. These scopes answer different questions.
+
+GitHub requests, local storage and the résumé link are the main surfaces to review for privacy and contact friction. No form submission, ad tracker or marketing cookie was identified in the entry source. Inspect headers at the actual host before choosing a CSP.

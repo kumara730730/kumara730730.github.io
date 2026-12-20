@@ -35,3 +35,7 @@ Stage A registry checks used `npm.cmd outdated --json` and `npm.cmd audit --json
 Multiple versions in the lock include fflate, semver, three, zustand. Check peer ranges before deduplicating Three or Zustand. Respect GSAP redistribution terms and retain font licences. Abandonment and legal clearance UNVERIFIED.
 
 The audit proposes sharp 0.35.6 outside ^0.34.5 and flags it as a breaking update. Keep pending approval, isolate scripts/materials.ts from untrusted files and validate asset output on upgrade. The runtime UI does not import sharp.
+
+## Follow-up
+
+No project dependency or lockfile changed. The optional drag chunk measures 41.96 KB raw and 16.30 KB gzip. Vite measured entry 167.35 → 150.73 KB gzip. The remaining advisory concerns the asset tool, outside the automatic version scope.
