@@ -192,7 +192,14 @@ export function Hero() {
       <div className={s.lead}>
         <div className={s.identity}>
           <div className={s.photo}>
-            <img src={profile.photo} alt={'Portrait of ' + profile.name} />
+            <img
+              src={profile.photo}
+              srcSet={`/assets/portrait-192.webp 192w, ${encodeURI(profile.photo)} 1536w`}
+              sizes="(max-width: 760px) 51px, 59px"
+              width="1536"
+              height="1024"
+              alt={'Portrait of ' + profile.name}
+            />
           </div>
           <div>
             {profile.name}

@@ -109,7 +109,7 @@ export function Selected() {
             aria-label={'View ' + p.title + ' case study'}
             onClick={(e) => navigate('work/' + p.slug, e.currentTarget)}
           >
-            {(!ready || simple || !features.models) && <img src={p.previewImage} alt="" />}
+            {(!ready || simple || !features.models) && <img width="1280" height="800" loading="lazy" src={p.previewImage} alt="" />}
           </button>
           <div key={p.slug} className={s.info} aria-live="polite">
             <span className={s.meta}>
@@ -209,7 +209,7 @@ export function ProjectIndex() {
                 {p.previewVideo ? (
                   <video autoPlay muted loop playsInline src={p.previewVideo} />
                 ) : (
-                  <img loading="lazy" src={p.previewImage} alt={p.title + ' home page'} />
+                  <img width="1280" height="800" loading="lazy" src={p.previewImage} alt={p.title + ' home page'} />
                 )}
               </div>
             </button>
@@ -233,7 +233,7 @@ export function ProjectIndex() {
 export function Inspect({ src, caption }: Image) {
   return (
     <button className={s.inspect} data-label="Zoom" onClick={() => set({ picture: { src, caption } })}>
-      <img loading="lazy" src={src} alt={caption} />
+      <img width="1280" height="800" loading="lazy" src={src} alt={caption} />
       <Expand size={18} />
     </button>
   )
@@ -479,7 +479,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
         <p>{p.tagline}</p>
         <Links project={p} />
       </div>
-      <img className={s.cover} data-cover src={p.cover} alt={p.title + ' cover'} />
+      <img className={s.cover} fetchPriority="high" data-cover src={p.cover} alt={p.title + ' cover'} />
       <div className={s.chapter}>
         <aside>
           <small>Overview / {p.year}</small>
@@ -545,7 +545,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
       >
         <small>Next project ↗</small>
         {next.title}
-        <img data-preview src={next.cover} alt="" />
+        <img data-preview loading="lazy" src={next.cover} alt="" />
       </button>
     </article>
   )
