@@ -142,7 +142,7 @@ export function GitHub() {
         <h2 className={s.title} data-skew>
           Public <em>code.</em>
         </h2>
-        <a className={s.primary} href={profile.github} target="_blank" rel="noreferrer">
+        <a className={s.primary} href={profile.github} target="_blank" rel="noopener noreferrer">
           View GitHub <ArrowUpRight size={18} />
         </a>
       </div>
@@ -153,7 +153,7 @@ export function GitHub() {
       </div>
       <div className={s.repos}>
         {repos.slice(0, 3).map((r) => (
-          <a key={r.name} href={r.html_url} target="_blank" rel="noreferrer" data-label="Open">
+          <a key={r.name} href={r.html_url} target="_blank" rel="noopener noreferrer" data-label="Open">
             <h3>
               {r.name}
               <ArrowUpRight size={20} />
@@ -350,7 +350,7 @@ export function Certificates() {
                 <h3>{c.title}</h3>
                 <p>{c.subject}</p>
                 <span>{c.credentialId}</span>
-                <a className={s.smallLink} target="_blank" rel="noreferrer" href={c.url}>
+                <a className={s.smallLink} target="_blank" rel="noopener noreferrer" href={c.url}>
                   Verify credential <ArrowUpRight size={16} />
                 </a>
               </div>

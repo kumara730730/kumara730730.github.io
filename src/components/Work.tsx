@@ -24,7 +24,7 @@ function Links({ project: p }: { project: Project }) {
   return (
     <div className={s.projectLinks}>
       {Object.entries(p.links).map(([label, url]) => (
-        <a key={label} href={url} target="_blank" rel="noreferrer" className={s.smallLink}>
+        <a key={label} href={url} target="_blank" rel="noopener noreferrer" className={s.smallLink}>
           {label === 'github' ? 'GitHub' : label === 'demo' ? 'Guided demo' : 'Open live app'}
           <ArrowUpRight size={16} />
         </a>
