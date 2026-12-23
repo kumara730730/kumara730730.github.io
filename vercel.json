@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/web-3d",
+      "destination": "https://web-3d-red.vercel.app/web-3d/"
+    },
+    {
+      "source": "/web-3d/:path*",
+      "destination": "https://web-3d-red.vercel.app/web-3d/:path*"
+    }
+  ]
+}
