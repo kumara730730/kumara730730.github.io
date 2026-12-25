@@ -1,0 +1,38 @@
+name: Site checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run check
+      - name: Browser smoke and mobile Lighthouse budgets
+        run: |
+          set -eu
+          node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 35082 --strictPort &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 12 --retry-delay 1 --retry-connrefused --fail --silent --output /dev/null http://127.0.0.1:35082/
+          node scripts/smoke.mjs http://127.0.0.1:35082/
+          npx --yes lighthouse@12.8.2 http://127.0.0.1:35082/ --quiet --output=json --output-path="$RUNNER_TEMP/lh.json" --chrome-flags="--headless --disable-background-networking" --only-categories=performance,accessibility,best-practices,seo
+          node <<'NODE'
+          const { categories, audits } = require(process.env.RUNNER_TEMP + '/lh.json')
+          for (const [name, { score }] of Object.entries(categories)) {
+            console.log(name, score)
+            if (score < 0.95) console.log('::warning::' + name + ' below target 0.95')
+            if (name !== 'performance' && score < 0.90) process.exitCode = 1
+          }
+          for (const [key, limit] of [['largest-contentful-paint', 2000], ['cumulative-layout-shift', 0.05]]) {
+            const value = audits[key].numericValue
+            if (value >= limit) console.log('::warning::' + key + ' measured ' + value + ', budget ' + limit)
+          }
+          NODE

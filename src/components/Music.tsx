@@ -72,7 +72,7 @@ export function Deck() {
             <span>{song.artist}</span>
           </div>
           {song.url ? (
-            <a href={song.url} target="_blank" rel="noreferrer">
+            <a href={song.url} target="_blank" rel="noopener noreferrer">
               {song.credit} ↗
             </a>
           ) : (

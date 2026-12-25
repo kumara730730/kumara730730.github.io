@@ -10,7 +10,9 @@
     "refresh:github": "tsx scripts/fetch-github.ts",
     "check": "tsc --noEmit",
     "test:preview": "node scripts/smoke.mjs",
-    "materials": "tsx scripts/materials.ts"
+    "materials": "tsx scripts/materials.ts",
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters && node --check scripts/smoke.mjs",
+    "format": "npx --yes prettier@3.6.2 --write src scripts vite.config.ts --single-quote --no-semi --print-width 110"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.2.0",

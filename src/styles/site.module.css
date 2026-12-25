@@ -757,6 +757,7 @@
   perspective: 800px;
 }
 .device img {
+  height: auto;
   width: 90%;
   margin: auto;
   transform: rotateY(10deg) rotateZ(-3deg);
@@ -1029,6 +1030,7 @@
   overflow: hidden;
 }
 .inspect img {
+  height: auto;
   width: 100%;
   border-radius: 10px;
 }

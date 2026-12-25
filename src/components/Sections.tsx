@@ -2,8 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Star, GitFork, Copy, X, ZoomIn, ZoomOut, ArrowUp } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Draggable } from 'gsap/Draggable'
-import { InertiaPlugin } from 'gsap/InertiaPlugin'
 import { SplitText } from 'gsap/SplitText'
 import { profile } from '../data/profile'
 import { skills } from '../data/skills'
@@ -18,7 +16,6 @@ import { Ticker } from './Opening'
 import { Signature, Socials, Resume, navigate, useTrap } from './Navigation'
 import { Deck } from './Music'
 import s from '../styles/site.module.css'
-gsap.registerPlugin(Draggable, InertiaPlugin)
 
 // @section SKILLS
 export function Skills() {
@@ -85,6 +82,7 @@ const colors: Record<string, string> = {
   GDScript: '#5595ce',
 }
 export function GitHub() {
+  const [visible, show] = useState(false)
   const [data, update] = useState<Snapshot>(fallback)
   useEffect(() => {
     const key = 'public-profile:' + GITHUB_USERNAME
@@ -99,6 +97,7 @@ export function GitHub() {
         return
       }
     } catch {}
+    if (!visible) return
     getPublicProfile(GITHUB_USERNAME)
       .then((info) => {
         update({ ...info, calendar: fallback.calendar })
@@ -107,7 +106,7 @@ export function GitHub() {
         } catch {}
       })
       .catch(() => {})
-  }, [])
+  }, [visible])
   const languages: Record<string, number> = {}
   for (const r of data.repos) if (r.language) languages[r.language] = (languages[r.language] || 0) + 1
   const langs = Object.entries(languages).sort((a, b) => b[1] - a[1])
@@ -118,7 +117,6 @@ export function GitHub() {
         b.stargazers_count - a.stargazers_count || Number(!!b.description) - Number(!!a.description),
     )
   const heat = useRef<HTMLDivElement>(null)
-  const [visible, show] = useState(false)
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -141,7 +139,7 @@ export function GitHub() {
         <h2 className={s.title} data-skew>
           Public <em>code.</em>
         </h2>
-        <a className={s.primary} href={profile.github} target="_blank" rel="noreferrer">
+        <a className={s.primary} href={profile.github} target="_blank" rel="noopener noreferrer">
           View GitHub <ArrowUpRight size={18} />
         </a>
       </div>
@@ -152,7 +150,7 @@ export function GitHub() {
       </div>
       <div className={s.repos}>
         {repos.slice(0, 3).map((r) => (
-          <a key={r.name} href={r.html_url} target="_blank" rel="noreferrer" data-label="Open">
+          <a key={r.name} href={r.html_url} target="_blank" rel="noopener noreferrer" data-label="Open">
             <h3>
               {r.name}
               <ArrowUpRight size={20} />
@@ -281,29 +279,29 @@ export function Certificates() {
   }
   useLayoutEffect(() => {
     const el = track.current!
-    const ctx = gsap.context(() => {
-      if (reduce()) return
-      const step = () =>
-        el.firstElementChild!.getBoundingClientRect().width + parseFloat(getComputedStyle(el).gap)
-      const snap = (x: number) => Math.max(0, Math.min(certificates.length - 1, Math.round(-x / step())))
-      if (certificates.length > 1)
-        Draggable.create(el, {
-          type: 'x',
-          inertia: true,
-          edgeResistance: 0.7,
-          bounds: el.parentElement!,
-          snap: (val) => -snap(val) * step(),
-          onThrowComplete() {
-            select(snap(this.x))
-          },
+    if (reduce()) return
+    let disposed = false
+    let detach: (() => void) | undefined
+    if (certificates.length > 1) {
+      // Keep the buttons usable even when the optional drag chunk fails.
+      import('./certificate-drag')
+        .then(({ attachDrag }) => {
+          if (!disposed) detach = attachDrag(el, certificates.length, select)
         })
+        .catch(() => console.warn('Certificate dragging unavailable'))
+    }
+    const ctx = gsap.context(() => {
       gsap.from('[data-timeline]', {
         scaleY: 0,
         transformOrigin: 'top',
         scrollTrigger: { trigger: '[data-timeline]', start: 'top 90%', end: 'bottom 60%', scrub: true },
       })
     })
-    return () => ctx.revert()
+    return () => {
+      disposed = true
+      detach?.()
+      ctx.revert()
+    }
   }, [])
   return (
     <section className={s.section} id="certificates" tabIndex={-1}>
@@ -349,7 +347,7 @@ export function Certificates() {
                 <h3>{c.title}</h3>
                 <p>{c.subject}</p>
                 <span>{c.credentialId}</span>
-                <a className={s.smallLink} target="_blank" rel="noreferrer" href={c.url}>
+                <a className={s.smallLink} target="_blank" rel="noopener noreferrer" href={c.url}>
                   Verify credential <ArrowUpRight size={16} />
                 </a>
               </div>

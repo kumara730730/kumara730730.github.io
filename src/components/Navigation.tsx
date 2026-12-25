@@ -17,7 +17,7 @@ export function Socials() {
   return (
     <div className={s.socials}>
       {socials.map(([name, url]) => (
-        <a key={name} href={url} data-label="Open" target="_blank" rel="noreferrer">
+        <a key={name} href={url} data-label="Open" target="_blank" rel="noopener noreferrer">
           {name} ↗
         </a>
       ))}
